@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlickMind · CineMap & Audio-reseñas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/Styles.css" />
+</head>
+<body>
+<header class="navbar">
+    <div class="navbar-left">
+        <a href="dasboard.html" class="brand">
+            <span class="brand-icon">▶</span>
+            <span class="brand-name">Flick<span>Mind</span></span>
+        </a>
+        <nav class="nav-links">
+            <a href="dasboard.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="moodmatch.html">MoodMatch IA</a>
+            <a href="watchparty.html">Watch Party</a>
+            <a href="cinemap.html" class="active">CineMap</a>
+            <a href="perfil.html">Perfil</a>
+        </nav>
+    </div>
+    <div class="navbar-right">
+        <div class="mode-switch">
+            <button type="button" class="mode-btn active">Adulto</button>
+            <button type="button" class="mode-btn" onclick="window.location.href='control-parental.html'">Kids</button>
+        </div>
+        <a href="perfil.html" class="avatar">FM</a>
+    </div>
+</header>
+
+<main class="container">
+    <section class="cinemap-grid">
+        <div class="map-canvas" id="mapCanvas">
+            <input type="text" class="map-search" id="mapSearch" placeholder="🔍 Buscar película o ciudad..." />
+
+            <div class="map-zoom">
+                <button type="button" class="zoom-btn" id="zoomIn">+</button>
+                <button type="button" class="zoom-btn" id="zoomOut">−</button>
+            </div>
+
+            <button type="button" class="map-pin active" data-loc="0" style="top: 36%; left: 19%; background: var(--plasma-magenta);"><span>🎬</span></button>
+            <button type="button" class="map-pin" data-loc="1" style="top: 47%; left: 41%; background: var(--ultraviolet-pulse);"><span>🎬</span></button>
+            <button type="button" class="map-pin" data-loc="2" style="top: 34%; left: 58%; background: var(--aqua-spark);"><span>🎬</span></button>
+            <button type="button" class="map-pin" data-loc="3" style="top: 68%; left: 32%; background: var(--electric-cobalt);"><span>🎬</span></button>
+            <button type="button" class="map-pin" data-loc="4" style="top: 62%; left: 68%; background: var(--amber-reel);"><span>🎬</span></button>
+
+            <span class="map-attrib">GET /api/locaciones · Mapa © OpenStreetMap / Leaflet</span>
+        </div>
+
+        <aside class="card">
+            <span class="badge-tag">📍 Locación seleccionada</span>
+            <h1 id="locTitle" style="font-size: 1.45rem; font-weight: 800; margin-bottom: 4px;">Puente de Cristal, Lisboa</h1>
+            <p class="subtitle" id="locMovie">Escena final de <strong style="color: var(--ghost-lilac);">Neon Horizon</strong></p>
+
+            <div class="loc-photos">
+                <div class="loc-photo-box" style="background: linear-gradient(135deg, var(--plasma-magenta), var(--ultraviolet-pulse));"></div>
+                <div class="loc-photo-box" style="background: linear-gradient(135deg, var(--aqua-spark), var(--electric-cobalt));"></div>
+            </div>
+
+            <h2 style="font-size: 1rem; margin-bottom: 6px;">Opiniones del sitio</h2>
+            <div id="locReviewsList"></div>
+
+            <div class="loc-actions">
+                <button type="button" class="btn-primary" id="btnTextReview">+ Opinión y foto</button>
+                <button type="button" class="btn-magenta" id="btnOpenVoice">🎙 Audio-reseña</button>
+            </div>
+        </aside>
+    </section>
+</main>
+
+<div class="modal-backdrop" id="voiceModal">
+    <div class="voice-modal">
+        <div class="card-row-between">
+            <div>
+                <span class="badge-tag">🎙 Voice Review</span>
+                <h2 id="voiceModalTitle" style="font-size: 1.4rem; font-weight: 800;">Audio-reseña · Puente de Cristal</h2>
+            </div>
+            <button type="button" class="step-pill" id="btnCloseVoice" style="cursor: pointer;">✕ Cerrar</button>
+        </div>
+
+        <div class="waveform-box" id="waveformBox"></div>
+
+        <div class="card-row-between" style="font-size: 0.8rem;">
+            <span id="recStateLabel" style="color: var(--plasma-magenta); font-weight: 600;">● Grabando</span>
+            <span id="recTimer" class="subtitle">00:42 / 01:00</span>
+        </div>
+
+        <div class="rec-controls">
+            <button type="button" class="rec-circle-sm" id="btnResetVoice" title="Reiniciar">↺</button>
+            <button type="button" class="rec-circle-main" id="btnToggleRec" title="Pausar / Reanudar">⏹</button>
+            <button type="button" class="rec-circle-sm" id="btnSaveVoice" title="Publicar audio-reseña">✓</button>
+        </div>
+
+        <div class="transcript-box">
+            <p class="subtitle" style="margin-bottom: 6px; font-size: 0.74rem;">Transcripción automática</p>
+            <p id="transcriptText">
+                “Fui al atardecer y la luz sobre el puente es exactamente la de la escena final. Recomiendo llevar abrigo y llegar temprano para evitar la multitud...”
+            </p>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="status-group">
+        <span class="status-item"><i class="dot"></i> API IMDb operativa</span>
+        <span class="status-item"><i class="dot"></i> Base de datos SQL operativa</span>
+    </div>
+    <div class="footer-links">
+        <span>Datos de películas por IMDb · vía RapidAPI</span><span>·</span>
+        <a href="#">Privacidad</a><span>·</span><a href="#">Cookies</a><span>·</span><a href="#">Términos</a>
+        <span>·</span><span>© 2026 FlickMind</span>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+    const LOCATIONS = [
+        { id: 1, name: 'Puente de Cristal, Lisboa', movie: 'Neon Horizon', reviews: [
+                { user: '@viajera_cine', stars: '★★★★★', text: 'Al atardecer se ve idéntico a la película.' },
+                { user: '@dani.frames', stars: '★★★★☆', text: 'Muy concurrido, vayan temprano.' }
+            ]},
+        { id: 2, name: 'Observatorio del Valle, Armenia', movie: 'Código Aurora', reviews: [
+                { user: '@cine_quindio', stars: '★★★★★', text: 'Vista nocturna espectacular de las montañas.' }
+            ]},
+        { id: 3, name: 'Bahía de Cobalto, Cartagena', movie: 'Mar de Cobalto', reviews: [
+                { user: '@marina_rec', stars: '★★★★★', text: 'El color del agua en la escena del muelle es real.' }
+            ]},
+        { id: 4, name: 'Estación Subterránea 7, Madrid', movie: 'Nocturno 7', reviews: [
+                { user: '@thriller_fan', stars: '★★★★☆', text: 'Acústica increíble tal como suena en el filme.' }
+            ]},
+        { id: 5, name: 'Mirador Solar, Medellín', movie: 'Casa de Papel Sol', reviews: [
+                { user: '@laura_m', stars: '★★★★★', text: 'Perfecto para tomar fotos con los colores de la peli.' }
+            ]}
+    ];
+
+    let selectedLoc = LOCATIONS[0];
+
+    function renderLocation(loc) {
+        selectedLoc = loc;
+        document.getElementById('locTitle').textContent = loc.name;
+        document.getElementById('locMovie').innerHTML = `Escena destacada de <strong style="color:var(--ghost-lilac);">${esc(loc.movie)}</strong>`;
+        document.getElementById('voiceModalTitle').textContent = `Audio-reseña · ${loc.name.split(',')[0]}`;
+        document.getElementById('locReviewsList').innerHTML = loc.reviews.map(r => `
+        <div class="loc-review-item">
+          <div class="card-row-between"><strong style="font-size:0.82rem;">${esc(r.user)}</strong><span style="color:var(--amber-reel);font-size:0.78rem;">${esc(r.stars)}</span></div>
+          <p class="subtitle">${esc(r.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.map-pin').forEach(pin => {
+        pin.addEventListener('click', () => {
+            document.querySelectorAll('.map-pin').forEach(p => p.classList.remove('active'));
+            pin.classList.add('active');
+            renderLocation(LOCATIONS[Number(pin.dataset.loc)]);
+        });
+    });
+
+    const waveBox = document.getElementById('waveformBox');
+    for (let i = 0; i < 38; i++) {
+        const bar = document.createElement('span');
+        bar.className = 'wave-bar';
+        bar.style.height = `${16 + Math.round(Math.random() * 46)}px`;
+        waveBox.appendChild(bar);
+    }
+
+    const modal = document.getElementById('voiceModal');
+    document.getElementById('btnOpenVoice').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('btnCloseVoice').addEventListener('click', () => modal.classList.remove('open'));
+
+    document.getElementById('btnSaveVoice').addEventListener('click', async () => {
+        const texto = document.getElementById('transcriptText').textContent.trim();
+        selectedLoc.reviews.unshift({ user: '@laura_m (voz)', stars: '★★★★★', text: texto });
+        renderLocation(selectedLoc);
+        modal.classList.remove('open');
+
+        try {
+            await api(`/api/locaciones/${selectedLoc.id}/resenas`, {
+                metodo: 'POST',
+                cuerpo: { comentario: texto, puntuacion: 5 }
+            });
+        } catch (_) {}
+    });
+
+    document.getElementById('btnTextReview').addEventListener('click', async () => {
+        const comentario = prompt(`Escribe tu opinión sobre ${selectedLoc.name}:`);
+        if (!comentario) return;
+        selectedLoc.reviews.unshift({ user: '@laura_m', stars: '★★★★★', text: comentario });
+        renderLocation(selectedLoc);
+
+        try {
+            await api(`/api/locaciones/${selectedLoc.id}/resenas`, {
+                metodo: 'POST',
+                cuerpo: { comentario, puntuacion: 5 }
+            });
+        } catch (_) {}
+    });
+
+    renderLocation(LOCATIONS[0]);
+</script>
+</body>
+</html>

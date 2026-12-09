@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlickMind · Iniciar sesión</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/Styles.css" />
+</head>
+<body>
+<main class="container" style="display:flex; flex-direction:column; justify-content:center; gap:24px;">
+    <section class="parental-grid" style="align-items:center;">
+        <!-- Columna izquierda: Presentación y vista previa -->
+        <div>
+            <a href="dasboard.html" class="brand" style="margin-bottom:20px; display:inline-flex;">
+                <span class="brand-icon">▶</span>
+                <span class="brand-name">Flick<span>Mind</span></span>
+            </a>
+            <h1 style="font-size:2.3rem; font-weight:800; line-height:1.15; margin-bottom:14px;">
+                El cine se siente distinto cuando <span style="color:var(--plasma-magenta);">alguien lo entiende.</span>
+            </h1>
+            <p class="subtitle" style="font-size:0.95rem; line-height:1.6; max-width:520px;">
+                Descubre por estado de ánimo, analiza por aspecto y mira en compañía. Todo protegido con verificación en dos pasos.
+            </p>
+
+            <div class="movies-grid" style="margin-top:24px;">
+                <article class="movie-card" style="height:210px; background:linear-gradient(160deg, var(--ultraviolet-pulse), #241052);">
+                    <div class="movie-top"><span class="age-pill">PG-13</span><span class="rating-pill">★ 8.4</span></div>
+                    <div><h3>Neon Horizon</h3><p class="subtitle" style="color:#EDE7FF;">Ciencia ficción</p></div>
+                </article>
+                <article class="movie-card" style="height:210px; background:linear-gradient(160deg, var(--plasma-magenta), #4d0d34);">
+                    <div class="movie-top"><span class="age-pill">R</span><span class="rating-pill">★ 7.9</span></div>
+                    <div><h3>El Último Reel</h3><p class="subtitle" style="color:#EDE7FF;">Drama</p></div>
+                </article>
+                <article class="movie-card card-cobalt" style="height:210px;">
+                    <div class="movie-top"><span class="age-pill">PG</span><span class="rating-pill">★ 8.0</span></div>
+                    <div><h3>Mar de Cobalto</h3><p class="subtitle" style="color:#EDE7FF;">Aventura</p></div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Columna derecha: Formulario de login y registro -->
+        <div class="card" style="max-width:440px; width:100%; justify-self:end; padding:32px;">
+            <div class="steps-row" style="justify-content:flex-start; margin-bottom:16px;">
+                <span class="step-pill active">Paso 1 de 2</span>
+                <span class="step-pill">Verificación</span>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-bottom:16px;">
+                <button type="button" id="tL" class="btn-primary" style="flex:1; padding:8px 12px; font-size:0.85rem;" onclick="modo('login')">Ingresar</button>
+                <button type="button" id="tR" class="period-btn" style="flex:1; padding:8px 12px; font-size:0.85rem;" onclick="modo('registro')">Registrarme</button>
+            </div>
+
+            <h2 id="formTitle" style="font-size:1.45rem; font-weight:800; margin-bottom:6px;">Bienvenido de vuelta</h2>
+            <p id="formSubtitle" class="subtitle" style="margin-bottom:20px;">Ingresa tus credenciales para continuar.</p>
+
+            <!-- Formulario Login -->
+            <form id="fLogin" style="display:flex; flex-direction:column; gap:14px;">
+                <div>
+                    <label class="subtitle" style="display:block; margin-bottom:6px;">Correo electrónico</label>
+                    <input type="email" id="lEmail" class="chat-input" style="width:100%;" placeholder="admin@flickmind.com" required />
+                </div>
+                <div>
+                    <label class="subtitle" style="display:block; margin-bottom:6px;">Contraseña</label>
+                    <input type="password" id="lPass" class="chat-input" style="width:100%;" placeholder="••••••••••" required />
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;">Iniciar sesión →</button>
+            </form>
+
+            <!-- Formulario Registro -->
+            <form id="fRegistro" style="display:none; flex-direction:column; gap:12px;">
+                <div>
+                    <label class="subtitle" style="display:block; margin-bottom:4px;">Nombres</label>
+                    <input type="text" id="rNom" class="chat-input" style="width:100%;" placeholder="Laura" required />
+                </div>
+                <div>
+                    <label class="subtitle" style="display:block; margin-bottom:4px;">Apellidos</label>
+                    <input type="text" id="rApe" class="chat-input" style="width:100%;" placeholder="Gómez" required />
+                </div>
+                <div>
+                    <label class="subtitle" style="display:block; margin-bottom:4px;">Correo electrónico</label>
+                    <input type="email" id="rEmail" class="chat-input" style="width:100%;" placeholder="laura@correo.com" required />
+                </div>
+                <div>
+                    <label class="subtitle" style="display:block; margin-bottom:4px;">Contraseña</label>
+                    <input type="password" id="rPass" class="chat-input" style="width:100%;" placeholder="••••••••••" required />
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;">Crear cuenta →</button>
+            </form>
+
+            <p id="endpointHint" class="subtitle" style="text-align:center; font-size:0.74rem; margin-top:12px;">
+                POST /api/auth/login · recibirás un código por correo
+            </p>
+            <div id="loginAlert" class="alert-msg"></div>
+        </div>
+    </section>
+
+    <!-- Banner de cookies -->
+    <div class="card card-row-between" style="flex-wrap:wrap; padding:16px 22px;">
+        <div>
+            <strong style="font-size:0.9rem;">🍪 Tu privacidad importa</strong>
+            <p class="subtitle">Usamos cookies de sesión y analíticas. Puedes aceptar, rechazar o configurarlas (GDPR/CCPA).</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="period-btn" id="btnCookieConfig">Configurar</button>
+            <button type="button" class="period-btn" id="btnCookieReject">Rechazar</button>
+            <button type="button" class="btn-primary" style="padding:9px 18px; font-size:0.84rem;" id="btnCookieAccept">Aceptar todas</button>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="status-group">
+        <span class="status-item"><i class="dot"></i> API IMDb operativa</span>
+        <span class="status-item"><i class="dot"></i> Base de datos SQL operativa</span>
+    </div>
+    <div class="footer-links">
+        <span>Datos de películas por IMDb · vía RapidAPI</span><span>·</span>
+        <a href="#">Privacidad</a><span>·</span><a href="#">Cookies</a><span>·</span><a href="#">Términos</a>
+        <span>·</span><span>© 2026 FlickMind</span>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+    const alertBox = document.getElementById('loginAlert');
+    let enviando = false;
+
+    function mostrarAlerta(msg, esError = false) {
+        alertBox.textContent = msg;
+        alertBox.className = esError ? 'alert-msg error' : 'alert-msg success';
+    }
+
+    function modo(m) {
+        const esLogin = m === 'login';
+        document.getElementById('fLogin').style.display = esLogin ? 'flex' : 'none';
+        document.getElementById('fRegistro').style.display = esLogin ? 'none' : 'flex';
+        document.getElementById('tL').className = esLogin ? 'btn-primary' : 'period-btn';
+        document.getElementById('tR').className = esLogin ? 'period-btn' : 'btn-primary';
+        document.getElementById('formTitle').textContent = esLogin ? 'Bienvenido de vuelta' : 'Crea tu cuenta';
+        document.getElementById('formSubtitle').textContent = esLogin ? 'Ingresa tus credenciales para continuar.' : 'Regístrate para acceder a FlickMind.';
+        document.getElementById('endpointHint').textContent = esLogin ? 'POST /api/auth/login · recibirás un código por correo' : 'POST /api/auth/register · registro de usuario';
+        alertBox.textContent = '';
+        alertBox.className = 'alert-msg';
+    }
+
+    async function sendCookieConsent(aceptadas) {
+        try {
+            await api('/api/cookies', {
+                metodo: 'POST',
+                cuerpo: { analiticas: aceptadas, esenciales: true }
+            });
+        } catch (_) {}
+        mostrarAlerta(aceptadas ? 'Preferencias de cookies aceptadas.' : 'Cookies analíticas rechazadas.');
+    }
+
+    document.getElementById('btnCookieAccept').addEventListener('click', () => sendCookieConsent(true));
+    document.getElementById('btnCookieReject').addEventListener('click', () => sendCookieConsent(false));
+    document.getElementById('btnCookieConfig').addEventListener('click', () => sendCookieConsent(true));
+
+    async function una(form, fn) {
+        if (enviando) return;
+        enviando = true;
+        const b = form.querySelector('button[type="submit"]');
+        b.disabled = true;
+        try {
+            await fn();
+        } catch (x) {
+            mostrarAlerta(x.message, true);
+        } finally {
+            enviando = false;
+            b.disabled = false;
+        }
+    }
+
+    document.getElementById('fLogin').addEventListener('submit', (e) => {
+        e.preventDefault();
+        una(e.target, async () => {
+            const email = document.getElementById('lEmail').value.trim();
+            const contrasena = document.getElementById('lPass').value;
+            const r = await api('/api/auth/login', {
+                metodo: 'POST',
+                cuerpo: { email, contrasena }
+            });
+            localStorage.setItem('flickmind_pending_email', email);
+            sessionStorage.setItem('fm_challenge', r.challengeToken);
+            localStorage.setItem('flickmind_challenge_token', r.challengeToken);
+            sessionStorage.setItem('fm_msg', r.mensaje || '');
+            location.href = 'otp.html';
+        });
+    });
+
+    document.getElementById('fRegistro').addEventListener('submit', (e) => {
+        e.preventDefault();
+        una(e.target, async () => {
+            const nombres = document.getElementById('rNom').value.trim();
+            const apellidos = document.getElementById('rApe').value.trim();
+            const email = document.getElementById('rEmail').value.trim();
+            const contrasena = document.getElementById('rPass').value;
+            await api('/api/auth/register', {
+                metodo: 'POST',
+                cuerpo: { nombres, apellidos, email, contrasena }
+            });
+            document.getElementById('lEmail').value = email;
+            modo('login');
+            mostrarAlerta('Cuenta creada. Ya puedes ingresar.');
+        });
+    });
+</script>
+</body>
+</html>

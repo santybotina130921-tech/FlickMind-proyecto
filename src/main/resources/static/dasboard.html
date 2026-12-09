@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlickMind · Tendencias Cinéfilas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/Styles.css" />
+</head>
+<body>
+<header class="navbar">
+    <div class="navbar-left">
+        <a href="dasboard.html" class="brand">
+            <span class="brand-icon">▶</span>
+            <span class="brand-name">Flick<span>Mind</span></span>
+        </a>
+        <nav class="nav-links">
+            <a href="dasboard.html" class="active">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="moodmatch.html">MoodMatch IA</a>
+            <a href="watchparty.html">Watch Party</a>
+            <a href="cinemap.html">CineMap</a>
+            <a href="perfil.html">Perfil</a>
+        </nav>
+    </div>
+    <div class="navbar-right">
+        <div class="mode-switch">
+            <button type="button" class="mode-btn active">Adulto</button>
+            <button type="button" class="mode-btn" onclick="window.location.href='control-parental.html'">Kids</button>
+        </div>
+        <button type="button" class="period-btn" onclick="cerrarSesion()" style="padding:7px 12px; font-size:0.8rem;">Salir</button>
+        <a href="perfil.html" class="avatar" id="userAvatar">FM</a>
+    </div>
+</header>
+
+<main class="container">
+    <div class="top-header">
+        <div>
+            <p class="subtitle" id="greetingText">Buenas noches</p>
+            <h1>Tendencias cinéfilas</h1>
+        </div>
+        <div class="period-tabs">
+            <button type="button" class="period-btn active" data-period="semana">Semana</button>
+            <button type="button" class="period-btn" data-period="mes">Mes</button>
+            <button type="button" class="period-btn" data-period="año">Año</button>
+        </div>
+    </div>
+
+    <section class="kpi-grid">
+        <div class="card">
+            <p class="kpi-label" id="kpiReviewsLabel">Reseñas esta semana</p>
+            <p class="kpi-value val-purple" id="kpiReviews">1.284</p>
+        </div>
+        <div class="card">
+            <p class="kpi-label">Valoración media</p>
+            <p class="kpi-value val-pink" id="kpiRating">4.3 ★</p>
+        </div>
+        <div class="card">
+            <p class="kpi-label">Salas activas</p>
+            <p class="kpi-value val-aqua" id="kpiRooms">37</p>
+        </div>
+        <div class="card">
+            <p class="kpi-label">Nivel cinéfilo</p>
+            <p class="kpi-value val-amber" id="kpiLevel">Lv. 12</p>
+        </div>
+    </section>
+
+    <section class="charts-grid">
+        <div class="card">
+            <h2 class="chart-title">Producciones más analizadas</h2>
+            <div class="bar-list" id="topProductionsList"></div>
+        </div>
+
+        <div class="card">
+            <h2 class="chart-title">Balance de opiniones</h2>
+            <div class="donut-container">
+                <div class="donut-ring" id="donutRing">
+                    <div class="donut-hole">
+                        <span class="donut-percent" id="donutPositive">68%</span>
+                        <span class="subtitle">positivas</span>
+                    </div>
+                </div>
+                <div class="legend-row">
+                    <span class="legend-item"><i class="legend-dot" style="background: var(--aqua-spark);"></i> Positiva</span>
+                    <span class="legend-item"><i class="legend-dot" style="background: var(--amber-reel);"></i> Neutra</span>
+                    <span class="legend-item"><i class="legend-dot" style="background: var(--plasma-magenta);"></i> Negativa</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="chart-title">Tendencia de géneros</h2>
+            <svg viewBox="0 0 360 185" style="width: 100%; height: 195px; overflow: visible;">
+                <line x1="10" y1="35" x2="350" y2="35" stroke="rgba(237,231,255,0.06)" />
+                <line x1="10" y1="85" x2="350" y2="85" stroke="rgba(237,231,255,0.06)" />
+                <line x1="10" y1="135" x2="350" y2="135" stroke="rgba(237,231,255,0.06)" />
+                <polyline id="lineSciFi" fill="none" stroke="#8B3DFF" stroke-width="2.5" />
+                <polyline id="lineDrama" fill="none" stroke="#2F6BFF" stroke-width="2.5" />
+                <polyline id="lineTerror" fill="none" stroke="#FF2E93" stroke-width="2.5" />
+            </svg>
+            <div class="legend-row" style="margin-top: 8px;">
+                <span class="legend-item"><i class="legend-dot" style="background: #8B3DFF;"></i> Sci-Fi</span>
+                <span class="legend-item"><i class="legend-dot" style="background: #2F6BFF;"></i> Drama</span>
+                <span class="legend-item"><i class="legend-dot" style="background: #FF2E93;"></i> Terror</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="status-group">
+        <span class="status-item"><i class="dot"></i> API IMDb operativa</span>
+        <span class="status-item"><i class="dot"></i> Base de datos SQL operativa</span>
+    </div>
+    <div class="footer-links">
+        <span>Datos de películas por IMDb · vía RapidAPI</span><span>·</span>
+        <a href="#">Privacidad</a><span>·</span><a href="#">Cookies</a><span>·</span><a href="#">Términos</a>
+        <span>·</span><span>© 2026 FlickMind</span>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+    function cerrarSesion() {
+        localStorage.clear();
+        sessionStorage.clear();
+        window.location.href = 'login.html';
+    }
+
+    const tokenActual = localStorage.getItem('fm_token') || localStorage.getItem('token') || localStorage.getItem('flickmind_token');
+    if (!tokenActual) {
+        window.location.href = 'login.html';
+    } else if (!localStorage.getItem('fm_token')) {
+        localStorage.setItem('fm_token', tokenActual);
+    }
+
+    try {
+        const u = JSON.parse(localStorage.getItem('fm_usuario') || 'null');
+        if (u && (u.nombres || u.nombre)) {
+            const nombre = u.nombres || u.nombre;
+            document.getElementById('greetingText').textContent = `Buenas noches, ${nombre}`;
+            const iniciales = nombre.split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+            if (iniciales) document.getElementById('userAvatar').textContent = iniciales;
+        }
+    } catch (_) {}
+
+    const DATA = {
+        semana: {
+            label: 'Reseñas esta semana', reviews: '1.284', rating: '4.3 ★', rooms: '37', positive: 68, neutral: 17,
+            productions: [
+                { title: 'Neon Horizon', pct: 92, color: '#8B3DFF' },
+                { title: 'El Último Reel', pct: 78, color: '#2F6BFF' },
+                { title: 'Mar de Cobalto', pct: 66, color: '#FF2E93' },
+                { title: 'Código Aurora', pct: 52, color: '#19E3D0' },
+                { title: 'Nocturno 7', pct: 41, color: '#FFB020' }
+            ],
+            scifi: '10,115 65,105 120,128 175,118 230,145 285,158 340,172',
+            drama: '10,120 65,125 120,112 175,138 230,132 285,150 340,154',
+            terror: '10,148 65,142 120,136 175,144 230,135 285,148 340,162'
+        },
+        mes: {
+            label: 'Reseñas este mes', reviews: '5.420', rating: '4.4 ★', rooms: '54', positive: 72, neutral: 15,
+            productions: [
+                { title: 'Neon Horizon', pct: 95, color: '#8B3DFF' },
+                { title: 'Luna Bit', pct: 84, color: '#19E3D0' },
+                { title: 'El Último Reel', pct: 76, color: '#2F6BFF' },
+                { title: 'Ecos de Plata', pct: 61, color: '#FF2E93' },
+                { title: 'Casa de Papel Sol', pct: 49, color: '#FFB020' }
+            ],
+            scifi: '10,110 65,122 120,135 175,140 230,152 285,165 340,178',
+            drama: '10,118 65,120 120,128 175,134 230,140 285,146 340,152',
+            terror: '10,152 65,148 120,140 175,138 230,132 285,145 340,158'
+        },
+        año: {
+            label: 'Reseñas este año', reviews: '48.910', rating: '4.5 ★', rooms: '128', positive: 75, neutral: 14,
+            productions: [
+                { title: 'Neon Horizon', pct: 97, color: '#8B3DFF' },
+                { title: 'Mar de Cobalto', pct: 88, color: '#2F6BFF' },
+                { title: 'Luna Bit', pct: 82, color: '#19E3D0' },
+                { title: 'Piel de Neón', pct: 70, color: '#FF2E93' },
+                { title: 'Ruta 66 Norte', pct: 58, color: '#FFB020' }
+            ],
+            scifi: '10,100 65,118 120,132 175,148 230,160 285,172 340,182',
+            drama: '10,112 65,124 120,130 175,138 230,145 285,154 340,160',
+            terror: '10,160 65,155 120,150 175,146 230,142 285,150 340,165'
+        }
+    };
+
+    function render(period) {
+        const d = DATA[period];
+        document.getElementById('kpiReviewsLabel').textContent = d.label;
+        document.getElementById('kpiReviews').textContent = d.reviews;
+        document.getElementById('kpiRating').textContent = d.rating;
+        document.getElementById('kpiRooms').textContent = d.rooms;
+
+        document.getElementById('topProductionsList').innerHTML = d.productions.map(p => `
+        <div>
+          <div class="bar-header"><span>${p.title}</span><span class="subtitle">${p.pct}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${p.pct}%;background:${p.color};"></div></div>
+        </div>
+      `).join('');
+
+        const neuEnd = d.positive + d.neutral;
+        document.getElementById('donutRing').style.background =
+            `conic-gradient(var(--aqua-spark) 0% ${d.positive}%, var(--amber-reel) ${d.positive}% ${neuEnd}%, var(--plasma-magenta) ${neuEnd}% 100%)`;
+        document.getElementById('donutPositive').textContent = `${d.positive}%`;
+
+        document.getElementById('lineSciFi').setAttribute('points', d.scifi);
+        document.getElementById('lineDrama').setAttribute('points', d.drama);
+        document.getElementById('lineTerror').setAttribute('points', d.terror);
+    }
+
+    async function fetchStats(period) {
+        try {
+            const stats = await api(`/api/estadisticas?periodo=${encodeURIComponent(period)}`);
+            if (!stats) return;
+            if (stats.totalResenas != null) document.getElementById('kpiReviews').textContent = stats.totalResenas;
+            if (stats.valoracionMedia != null) document.getElementById('kpiRating').textContent = `${stats.valoracionMedia} ★`;
+            if (stats.salasActivas != null) document.getElementById('kpiRooms').textContent = stats.salasActivas;
+        } catch (_) {}
+    }
+
+    document.querySelectorAll('.period-btn[data-period]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.period-btn[data-period]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            render(btn.dataset.period);
+            fetchStats(btn.dataset.period);
+        });
+    });
+
+    render('semana');
+    fetchStats('semana');
+</script>
+</body>
+</html>

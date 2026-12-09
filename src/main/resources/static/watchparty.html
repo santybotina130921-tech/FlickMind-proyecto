@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlickMind · Watch Party</title>
+    <link rel="stylesheet" href="css/Styles.css" />
+</head>
+<body>
+<header class="navbar">
+    <div class="navbar-left">
+        <a href="dashboard.html" class="brand">
+            <span class="brand-icon">▶</span>
+            <span class="brand-name">Flick<span>Mind</span></span>
+        </a>
+        <nav class="nav-links">
+            <a href="dashboard.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="moodmatch.html">MoodMatch IA</a>
+            <a href="watchparty.html" class="active">Watch Party</a>
+            <a href="cinemap.html">CineMap</a>
+            <a href="perfil.html">Perfil</a>
+        </nav>
+    </div>
+    <div class="navbar-right">
+        <div class="mode-switch">
+            <button type="button" class="mode-btn active">Adulto</button>
+            <button type="button" class="mode-btn" onclick="window.location.href='control-parental.html'">Kids</button>
+        </div>
+        <a href="perfil.html" class="avatar">LM</a>
+    </div>
+</header>
+
+<main class="container">
+    <section class="watch-grid">
+        <div>
+            <div class="player-card">
+                <div class="video-stage">
+                    <div class="sync-badge"><span class="dot"></span> <span id="syncStatus">SINCRONIZADO · WebSocket</span></div>
+                    <button type="button" class="play-center-btn" id="btnCenterPlay">▶</button>
+                    <div class="subtitle-caption" id="subtitleCaption">[CC Español] — La señal del horizonte permanece estable.</div>
+                </div>
+
+                <div class="player-controls">
+                    <div class="timeline-wrap" id="timelineWrap">
+                        <div class="timeline-progress"><div class="timeline-thumb"></div></div>
+                        <span class="marker-dot" style="left: 22%; background: var(--ultraviolet-pulse);"></span>
+                        <span class="marker-dot" style="left: 64%; background: var(--aqua-spark);"></span>
+                    </div>
+
+                    <div class="controls-row">
+                        <div class="ctrl-group">
+                            <button type="button" class="ctrl-btn">⏮</button>
+                            <button type="button" class="ctrl-btn" id="btnPlay">▶</button>
+                            <button type="button" class="ctrl-btn">⏭</button>
+                            <span class="subtitle">1:02:14 / 2:14:00</span>
+                        </div>
+                        <div class="ctrl-group">
+                            <button type="button" class="ctrl-btn">🔊</button>
+                            <input type="range" min="0" max="100" value="80" style="width: 72px;" />
+                            <button type="button" class="step-pill" id="btnCC">CC Español</button>
+                            <button type="button" class="resend-btn" id="btnMarker">📍 Marcadores</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-meta">
+                <div>
+                    <h1 style="font-size: 1.35rem; font-weight: 800;">Noche de Sci-Fi · Sala #4821</h1>
+                    <p class="subtitle">5 espectadores · Anfitriona: Ana</p>
+                </div>
+                <div class="members-row">
+                    <span class="member-chip" style="background: var(--ultraviolet-pulse);">AN</span>
+                    <span class="member-chip" style="background: var(--plasma-magenta);">MR</span>
+                    <span class="member-chip" style="background: var(--electric-cobalt);">LM</span>
+                    <span class="step-pill">+2</span>
+                </div>
+            </div>
+        </div>
+
+        <aside class="side-stack">
+            <div class="card">
+                <h2 style="font-size: 1rem;">Chat en vivo</h2>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="msg-item">
+                        <span class="msg-avatar" style="background: var(--ultraviolet-pulse);">AN</span>
+                        <div><strong style="font-size: 0.78rem;">ana</strong><p class="subtitle">¡Esa escena de la ciudad! 😍</p></div>
+                    </div>
+                    <div class="msg-item">
+                        <span class="msg-avatar" style="background: var(--plasma-magenta);">MR</span>
+                        <div><strong style="font-size: 0.78rem;">marcos</strong><p class="subtitle">La banda sonora está brutal</p></div>
+                    </div>
+                    <div class="msg-item">
+                        <span class="msg-avatar" style="background: var(--electric-cobalt);">LM</span>
+                        <div><strong style="font-size: 0.78rem;">laura (tú)</strong><p class="subtitle">Pausen en 1:12:30 que vuelvo</p></div>
+                    </div>
+                </div>
+                <form class="chat-form" id="chatForm">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Escribe un mensaje..." required />
+                    <button type="submit" class="btn-primary" style="padding: 10px 14px;">➤</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2 style="font-size: 1rem; margin-bottom: 8px;">Maratón compartido</h2>
+                <p class="subtitle" id="marathonList">1. Neon Horizon ✓ · 2. Ecos de Plata · 3. Piel de Neón</p>
+                <p class="subtitle" style="font-size: 0.72rem; margin: 6px 0 14px;">PATCH /api/maratones/{id}</p>
+                <button type="button" class="btn-magenta" id="btnEditMarathon" style="width: 100%;">✏ Editar lista · PATCH</button>
+            </div>
+        </aside>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="status-group">
+        <span class="status-item"><i class="dot"></i> API IMDb operativa</span>
+        <span class="status-item"><i class="dot"></i> Base de datos SQL operativa</span>
+    </div>
+    <div class="footer-links">
+        <span>Datos de películas por IMDb · vía RapidAPI</span><span>·</span>
+        <a href="#">Privacidad</a><span>·</span><a href="#">Cookies</a><span>·</span><a href="#">Términos</a>
+        <span>·</span><span>© 2026 FlickMind</span>
+    </div>
+</footer>
+
+<script>
+    const salaId = new URLSearchParams(window.location.search).get('salaId') || '4821';
+    const token = localStorage.getItem('token');
+    let playing = false;
+    let socket = null;
+
+    function addMsg(user, text, color = '#8B3DFF') {
+        const box = document.getElementById('chatMessages');
+        const item = document.createElement('div');
+        item.className = 'msg-item';
+        item.innerHTML = `<span class="msg-avatar" style="background:${color};">${user.slice(0,2).toUpperCase()}</span>
+                        <div><strong style="font-size:0.78rem;">${user}</strong><p class="subtitle">${text}</p></div>`;
+        box.appendChild(item);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    try {
+        const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        socket = new WebSocket(`${proto}//${location.host}/ws/salas/${salaId}`);
+        socket.onmessage = (e) => addMsg('sala', e.data, '#19E3D0');
+    } catch (_) {}
+
+    document.getElementById('chatForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+        addMsg('laura (tú)', text, '#2F6BFF');
+        input.value = '';
+        if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ salaId, mensaje: text }));
+        try {
+            await fetch(`${location.origin}/api/salas/${salaId}/mensajes`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+                body: JSON.stringify({ contenido: text })
+            });
+        } catch (_) {}
+    });
+
+    function togglePlay() {
+        playing = !playing;
+        document.getElementById('btnCenterPlay').textContent = playing ? '❚❚' : '▶';
+        document.getElementById('btnPlay').textContent = playing ? '❚❚' : '▶';
+    }
+    document.getElementById('btnCenterPlay').addEventListener('click', togglePlay);
+    document.getElementById('btnPlay').addEventListener('click', togglePlay);
+
+    document.getElementById('btnEditMarathon').addEventListener('click', async () => {
+        const el = document.getElementById('marathonList');
+        const nuevo = prompt('Editar lista del maratón:', el.textContent);
+        if (!nuevo) return;
+        el.textContent = nuevo;
+        try {
+            await fetch(`${location.origin}/api/maratones/1`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+                body: JSON.stringify({ descripcion: nuevo })
+            });
+        } catch (_) {}
+    });
+</script>
+</body>
+</html>

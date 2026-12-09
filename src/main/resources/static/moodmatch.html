@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlickMind · MoodMatch IA</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/Styles.css" />
+</head>
+<body>
+<header class="navbar">
+    <div class="navbar-left">
+        <a href="dasboard.html" class="brand">
+            <span class="brand-icon">▶</span>
+            <span class="brand-name">Flick<span>Mind</span></span>
+        </a>
+        <nav class="nav-links">
+            <a href="dasboard.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="moodmatch.html" class="active">MoodMatch IA</a>
+            <a href="watchparty.html">Watch Party</a>
+            <a href="cinemap.html">CineMap</a>
+            <a href="perfil.html">Perfil</a>
+        </nav>
+    </div>
+    <div class="navbar-right">
+        <div class="mode-switch">
+            <button type="button" class="mode-btn active">Adulto</button>
+            <button type="button" class="mode-btn" onclick="window.location.href='control-parental.html'">Kids</button>
+        </div>
+        <a href="perfil.html" class="avatar">FM</a>
+    </div>
+</header>
+
+<main class="container">
+    <section class="parental-grid" style="align-items:start;">
+        <div>
+            <span class="badge-tag">✨ MoodMatch IA</span>
+            <h1 style="font-size:2.1rem; font-weight:800; line-height:1.15; margin-bottom:18px;">
+                Cuéntame cómo te sientes, <span style="color:var(--plasma-magenta);">yo elijo la película.</span>
+            </h1>
+
+            <div class="card">
+                <p class="subtitle" style="margin-bottom:8px;">Describe la película que deseas ver hoy</p>
+                <textarea id="moodPrompt" class="chat-input" style="width:100%; min-height:110px; margin-bottom:14px;">Tuve una semana pesada y quiero algo que me levante el ánimo, con colores vivos y sin violencia.</textarea>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;" id="moodChips">
+                    <button type="button" class="period-btn" data-mood="Relajado">😌 Relajado</button>
+                    <button type="button" class="period-btn active" data-mood="Animado">😄 Animado</button>
+                    <button type="button" class="period-btn" data-mood="Reflexivo">🤔 Reflexivo</button>
+                    <button type="button" class="period-btn" data-mood="Nostálgico">🌙 Nostálgico</button>
+                </div>
+
+                <button type="button" class="btn-magenta" style="width:100%; padding:14px;" id="btnGenerateMood">
+                    ✨ Generar recomendación con IA
+                </button>
+                <p class="subtitle" style="text-align:center; font-size:0.74rem; margin-top:10px;">POST /api/ia/moodmatch</p>
+            </div>
+        </div>
+
+        <div>
+            <h2 style="font-size:1.15rem; font-weight:700; margin-bottom:14px;">Tu selección para hoy</h2>
+            <div class="movies-grid" style="margin:0 0 16px;" id="moodResults">
+                <article class="movie-card card-aqua" style="height:240px;">
+                    <div class="movie-top"><span class="age-pill">G</span><span class="rating-pill">★ 8.5</span></div>
+                    <div><h3>Luna Bit</h3><p class="subtitle" style="color:#EDE7FF;">Animación · 94% afín</p></div>
+                </article>
+                <article class="movie-card card-amber" style="height:240px;">
+                    <div class="movie-top"><span class="age-pill">PG</span><span class="rating-pill">★ 7.8</span></div>
+                    <div><h3>Casa de Papel Sol</h3><p class="subtitle" style="color:#EDE7FF;">Comedia · 88% afín</p></div>
+                </article>
+                <article class="movie-card card-cobalt" style="height:240px;">
+                    <div class="movie-top"><span class="age-pill">PG</span><span class="rating-pill">★ 8.0</span></div>
+                    <div><h3>Mar de Cobalto</h3><p class="subtitle" style="color:#EDE7FF;">Aventura · 83% afín</p></div>
+                </article>
+            </div>
+
+            <div class="card" style="padding:16px;">
+                <p class="subtitle" id="moodExplanation">
+                    🧠 Elegimos títulos luminosos, de ritmo ligero y clasificación apta para todo público, según el tono de tu descripción.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="status-group">
+        <span class="status-item"><i class="dot"></i> API IMDb operativa</span>
+        <span class="status-item"><i class="dot"></i> Base de datos SQL operativa</span>
+    </div>
+    <div class="footer-links">
+        <span>Datos de películas por IMDb · vía RapidAPI</span><span>·</span>
+        <a href="#">Privacidad</a><span>·</span><a href="#">Cookies</a><span>·</span><a href="#">Términos</a>
+        <span>·</span><span>© 2026 FlickMind</span>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+    let selectedMood = 'Animado';
+
+    document.querySelectorAll('#moodChips .period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#moodChips .period-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedMood = btn.dataset.mood;
+        });
+    });
+
+    document.getElementById('btnGenerateMood').addEventListener('click', async () => {
+        const prompt = document.getElementById('moodPrompt').value.trim();
+        document.getElementById('moodExplanation').textContent =
+            `🧠 Recomendaciones ajustadas a estado "${selectedMood}" según tu solicitud.`;
+
+        try {
+            const res = await api('/api/ia/moodmatch', {
+                metodo: 'POST',
+                cuerpo: { estadoAnimo: selectedMood, descripcion: prompt }
+            });
+            if (res && res.explicacion) {
+                document.getElementById('moodExplanation').textContent = `🧠 ${res.explicacion}`;
+            }
+        } catch (_) {}
+    });
+</script>
+</body>
+</html>

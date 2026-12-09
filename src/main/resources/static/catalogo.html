@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlickMind · Catálogo</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/Styles.css" />
+</head>
+<body>
+<header class="navbar">
+    <div class="navbar-left">
+        <a href="dasboard.html" class="brand">
+            <span class="brand-icon">▶</span>
+            <span class="brand-name">Flick<span>Mind</span></span>
+        </a>
+        <nav class="nav-links">
+            <a href="dasboard.html">Inicio</a>
+            <a href="catalogo.html" class="active">Catálogo</a>
+            <a href="moodmatch.html">MoodMatch IA</a>
+            <a href="watchparty.html">Watch Party</a>
+            <a href="cinemap.html">CineMap</a>
+            <a href="perfil.html">Perfil</a>
+        </nav>
+    </div>
+    <div class="navbar-right">
+        <div class="mode-switch">
+            <button type="button" class="mode-btn active" id="btnCatalogAdult">Adulto</button>
+            <button type="button" class="mode-btn" id="btnCatalogKids">Kids</button>
+        </div>
+        <a href="perfil.html" class="avatar" id="userAvatar">FM</a>
+    </div>
+</header>
+
+<main class="container">
+    <div style="display:flex; gap:12px; margin-bottom:16px;">
+        <input type="text" id="searchInput" class="chat-input" style="padding:13px 16px; border-radius:12px;"
+               placeholder="🔍 Busca por título, director o actor..." />
+        <button type="button" class="btn-primary" id="btnSearch">Buscar</button>
+    </div>
+
+    <div class="card-row-between" style="flex-wrap:wrap; margin-bottom:22px; font-size:0.82rem;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;" id="genreFilters">
+            <span class="subtitle">Género</span>
+            <button type="button" class="period-btn active" data-genre="Todos">Todos</button>
+            <button type="button" class="period-btn" data-genre="Acción">Acción</button>
+            <button type="button" class="period-btn" data-genre="Drama">Drama</button>
+            <button type="button" class="period-btn" data-genre="Sci-Fi">Sci-Fi</button>
+            <button type="button" class="period-btn" data-genre="Terror">Terror</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;" id="ageFilters">
+            <span class="subtitle">Edad</span>
+            <button type="button" class="period-btn active" data-age="Todas">Todas</button>
+            <button type="button" class="period-btn" data-age="G/PG">G / PG</button>
+            <button type="button" class="period-btn" data-age="PG-13">PG-13</button>
+            <button type="button" class="period-btn" data-age="R">R / +18</button>
+            <span class="subtitle" style="margin-left:8px;">GET /api/peliculas</span>
+        </div>
+    </div>
+
+    <section class="movies-grid" id="catalogGrid" style="grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap:18px;"></section>
+</main>
+
+<footer class="footer">
+    <div class="status-group">
+        <span class="status-item"><i class="dot"></i> API IMDb operativa</span>
+        <span class="status-item"><i class="dot"></i> Base de datos SQL operativa</span>
+    </div>
+    <div class="footer-links">
+        <span>Datos de películas por IMDb · vía RapidAPI</span><span>·</span>
+        <a href="#">Privacidad</a><span>·</span><a href="#">Cookies</a><span>·</span><a href="#">Términos</a>
+        <span>·</span><span>© 2026 FlickMind</span>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+    const FALLBACK_MOVIES = [
+        { id: 1, title: 'Neon Horizon', genre: 'Sci-Fi', year: 2025, age: 'PG-13', rating: '8.4', bg: 'linear-gradient(160deg,#8B3DFF,#241052)' },
+        { id: 2, title: 'El Último Reel', genre: 'Drama', year: 2024, age: 'R', rating: '7.9', bg: 'linear-gradient(160deg,#FF2E93,#4d0d34)' },
+        { id: 3, title: 'Mar de Cobalto', genre: 'Aventura', year: 2023, age: 'PG', rating: '8.0', bg: 'linear-gradient(160deg,#2F6BFF,#12183b)' },
+        { id: 4, title: 'Código Aurora', genre: 'Sci-Fi', year: 2025, age: 'PG-13', rating: '7.6', bg: 'linear-gradient(160deg,#19E3D0,#113b4a)' },
+        { id: 5, title: 'Nocturno 7', genre: 'Terror', year: 2022, age: 'R', rating: '7.1', bg: 'linear-gradient(160deg,#d82b7e,#2c0c24)' },
+        { id: 6, title: 'Casa de Papel Sol', genre: 'Drama', year: 2024, age: 'PG', rating: '7.8', bg: 'linear-gradient(160deg,#FFB020,#8a3b6e)' },
+        { id: 7, title: 'Luna Bit', genre: 'Animación', year: 2024, age: 'G', rating: '8.5', bg: 'linear-gradient(160deg,#19E3D0,#3a57e8)' },
+        { id: 8, title: 'Tormenta Fría', genre: 'Acción', year: 2023, age: 'R', rating: '7.2', bg: 'linear-gradient(160deg,#2F6BFF,#0c1029)' }
+    ];
+
+    let movies = FALLBACK_MOVIES;
+    let activeGenre = 'Todos';
+    let activeAge = 'Todas';
+    let kidsOnly = false;
+
+    function normalizeMovie(m, idx) {
+        const palettes = [
+            'linear-gradient(160deg,#8B3DFF,#241052)',
+            'linear-gradient(160deg,#FF2E93,#4d0d34)',
+            'linear-gradient(160deg,#2F6BFF,#12183b)',
+            'linear-gradient(160deg,#19E3D0,#113b4a)'
+        ];
+        return {
+            id: m.id ?? idx + 1,
+            title: m.title || m.titulo || 'Sin título',
+            genre: m.genre || m.genero || 'General',
+            year: m.year || m.anio || 2025,
+            age: m.age || m.clasificacion || 'PG-13',
+            rating: m.rating ?? '8.0',
+            bg: m.bg || palettes[idx % palettes.length]
+        };
+    }
+
+    function renderMovies(list) {
+        const grid = document.getElementById('catalogGrid');
+        if (!list.length) {
+            grid.innerHTML = `<p class="subtitle">No se encontraron películas con esos filtros.</p>`;
+            return;
+        }
+        grid.innerHTML = list.map(m => `
+        <article class="movie-card" style="height:250px; background:${esc(m.bg)}; cursor:pointer;"
+                 onclick="window.location.href='pelicula.html?id=${encodeURIComponent(m.id)}'">
+          <div class="movie-top">
+            <span class="age-pill">${esc(m.age)}</span>
+            <span class="rating-pill">★ ${esc(m.rating)}</span>
+          </div>
+          <div>
+            <h3>${esc(m.title)}</h3>
+            <p class="subtitle" style="color:#EDE7FF;">${esc(m.genre)} · ${esc(m.year)}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function applyFilters() {
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+        const filtered = movies.filter(m => {
+            if (kidsOnly && !['G', 'PG'].includes(m.age)) return false;
+            if (activeGenre !== 'Todos' && m.genre !== activeGenre) return false;
+            if (activeAge === 'G/PG' && !['G', 'PG'].includes(m.age)) return false;
+            if (activeAge === 'PG-13' && m.age !== 'PG-13') return false;
+            if (activeAge === 'R' && !['R', 'NC-17', 'TV-MA'].includes(m.age)) return false;
+            if (q && !m.title.toLowerCase().includes(q) && !m.genre.toLowerCase().includes(q)) return false;
+            return true;
+        });
+        renderMovies(filtered);
+    }
+
+    async function loadMoviesFromApi() {
+        try {
+            const data = await api('/api/peliculas');
+            if (Array.isArray(data) && data.length) {
+                movies = data.map(normalizeMovie);
+                applyFilters();
+            }
+        } catch (_) {}
+    }
+
+    document.querySelectorAll('#genreFilters .period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#genreFilters .period-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeGenre = btn.dataset.genre;
+            applyFilters();
+        });
+    });
+
+    document.querySelectorAll('#ageFilters .period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#ageFilters .period-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeAge = btn.dataset.age;
+            applyFilters();
+        });
+    });
+
+    document.getElementById('btnSearch').addEventListener('click', applyFilters);
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+    document.getElementById('btnCatalogKids').addEventListener('click', () => {
+        kidsOnly = true;
+        document.getElementById('btnCatalogKids').classList.add('active');
+        document.getElementById('btnCatalogAdult').classList.remove('active');
+        applyFilters();
+    });
+
+    document.getElementById('btnCatalogAdult').addEventListener('click', () => {
+        kidsOnly = false;
+        document.getElementById('btnCatalogAdult').classList.add('active');
+        document.getElementById('btnCatalogKids').classList.remove('active');
+        applyFilters();
+    });
+
+    renderMovies(movies);
+    loadMoviesFromApi();
+</script>
+</body>
+</html>

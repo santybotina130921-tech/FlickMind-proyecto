@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlickMind · Perfil e Insignias</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/Styles.css" />
+</head>
+<body>
+<header class="navbar">
+    <div class="navbar-left">
+        <a href="dasboard.html" class="brand">
+            <span class="brand-icon">▶</span>
+            <span class="brand-name">Flick<span>Mind</span></span>
+        </a>
+        <nav class="nav-links">
+            <a href="dasboard.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="moodmatch.html">MoodMatch IA</a>
+            <a href="watchparty.html">Watch Party</a>
+            <a href="cinemap.html">CineMap</a>
+            <a href="perfil.html" class="active">Perfil</a>
+        </nav>
+    </div>
+    <div class="navbar-right">
+        <div class="mode-switch">
+            <button type="button" class="mode-btn active">Adulto</button>
+            <button type="button" class="mode-btn" onclick="window.location.href='control-parental.html'">Kids</button>
+        </div>
+        <a href="perfil.html" class="avatar" id="headerAvatar">FM</a>
+    </div>
+</header>
+
+<main class="container">
+    <section class="parental-grid" style="align-items:start;">
+        <div class="left-column">
+            <div class="card" style="text-align:center;">
+                <div class="avatar" id="bigAvatar" style="width:74px; height:74px; font-size:1.5rem; margin:0 auto 14px;">FM</div>
+                <h1 id="profileName" style="font-size:1.35rem; font-weight:800;">Laura Martínez</h1>
+                <p class="subtitle" style="margin-bottom:14px;">Cinéfila Nivel 12 · 2.840 XP</p>
+                <div class="bar-track" style="margin-bottom:8px;">
+                    <div class="bar-fill" style="width:85%; background:linear-gradient(90deg,var(--ultraviolet-pulse),var(--plasma-magenta));"></div>
+                </div>
+                <p class="subtitle" style="font-size:0.75rem;">160 XP para el Nivel 13</p>
+            </div>
+
+            <div class="card">
+                <div class="card-row-between" style="margin-bottom:12px;">
+                    <h2 style="font-size:1.05rem;">Control parental</h2>
+                    <a href="control-parental.html" class="period-btn" style="text-decoration:none;">Configurar PIN</a>
+                </div>
+                <p class="subtitle" style="margin-bottom:14px;">Modo de perfil actual: <strong style="color:var(--ghost-lilac);">Adulto</strong></p>
+                <div class="pin-boxes" style="margin:0;">
+                    <div class="pin-box">•</div>
+                    <div class="pin-box">•</div>
+                    <div class="pin-box">•</div>
+                    <div class="pin-box">•</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="left-column">
+            <div class="card">
+                <div class="card-row-between" style="margin-bottom:18px;">
+                    <h2 style="font-size:1.1rem;">Insignias</h2>
+                    <span class="badge-tag" style="margin:0;">3 de 6 desbloqueadas</span>
+                </div>
+                <div class="movies-grid" style="grid-template-columns: repeat(3, 1fr); margin:0; text-align:center;">
+                    <div class="card" style="padding:16px;"><div style="font-size:1.6rem; margin-bottom:8px;">🏃</div><strong style="font-size:0.82rem;">Maratonista</strong></div>
+                    <div class="card" style="padding:16px;"><div style="font-size:1.6rem; margin-bottom:8px;">🧠</div><strong style="font-size:0.82rem;">Mente Cinéfila</strong></div>
+                    <div class="card" style="padding:16px;"><div style="font-size:1.6rem; margin-bottom:8px;">📷</div><strong style="font-size:0.82rem;">Ojo de Fotógrafo</strong></div>
+                    <div class="card" style="padding:16px; opacity:0.45;"><div style="font-size:1.6rem; margin-bottom:8px;">📍</div><strong style="font-size:0.82rem;">Viajero de Sets</strong></div>
+                    <div class="card" style="padding:16px; opacity:0.45;"><div style="font-size:1.6rem; margin-bottom:8px;">🎙</div><strong style="font-size:0.82rem;">Voz del Público</strong></div>
+                    <div class="card" style="padding:16px; opacity:0.45;"><div style="font-size:1.6rem; margin-bottom:8px;">👑</div><strong style="font-size:0.82rem;">Anfitrión VIP</strong></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="font-size:1.1rem; margin-bottom:14px;">Historial reciente</h2>
+                <p class="subtitle" style="margin-bottom:20px;">Neon Horizon · Puente de Cristal, Lisboa · Noche de Sci-Fi</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="period-btn">⚙ Cuenta y seguridad</button>
+                    <button type="button" class="period-btn">🍪 Preferencias de cookies</button>
+                    <button type="button" class="period-btn" style="border-color:var(--plasma-magenta); color:var(--plasma-magenta);" id="btnLogout">Cerrar sesión</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="status-group">
+        <span class="status-item"><i class="dot"></i> API IMDb operativa</span>
+        <span class="status-item"><i class="dot"></i> Base de datos SQL operativa</span>
+    </div>
+    <div class="footer-links">
+        <span>Datos de películas por IMDb · vía RapidAPI</span><span>·</span>
+        <a href="#">Privacidad</a><span>·</span><a href="#">Cookies</a><span>·</span><a href="#">Términos</a>
+        <span>·</span><span>© 2026 FlickMind</span>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+    try {
+        const u = JSON.parse(localStorage.getItem('fm_usuario') || 'null');
+        if (u && (u.nombres || u.nombre)) {
+            const fullName = [u.nombres || u.nombre, u.apellidos].filter(Boolean).join(' ');
+            document.getElementById('profileName').textContent = fullName;
+            const ini = fullName.split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+            if (ini) {
+                document.getElementById('headerAvatar').textContent = ini;
+                document.getElementById('bigAvatar').textContent = ini;
+            }
+        }
+    } catch (_) {}
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+        localStorage.clear();
+        sessionStorage.clear();
+        window.location.href = 'login.html';
+    });
+</script>
+</body>
+</html>

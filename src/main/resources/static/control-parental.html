@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlickMind · Control Parental - Perfil Kids</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/Styles.css" />
+</head>
+<body>
+<header class="navbar">
+    <div class="navbar-left">
+        <a href="dasboard.html" class="brand">
+            <span class="brand-icon">▶</span>
+            <span class="brand-name">Flick<span>Mind</span></span>
+        </a>
+        <nav class="nav-links">
+            <a href="dasboard.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="moodmatch.html">MoodMatch IA</a>
+            <a href="watchparty.html">Watch Party</a>
+            <a href="cinemap.html">CineMap</a>
+            <a href="perfil.html" class="active">Perfil</a>
+        </nav>
+    </div>
+    <div class="navbar-right">
+        <div class="mode-switch">
+            <button type="button" class="mode-btn">Adulto</button>
+            <button type="button" class="mode-btn active">Kids</button>
+        </div>
+        <a href="perfil.html" class="avatar">FM</a>
+    </div>
+</header>
+
+<main class="container">
+    <div style="margin-bottom: 24px;">
+        <span class="badge-tag">♡ Control parental</span>
+        <h1 style="font-size: 1.85rem; font-weight: 800;">Perfil Kids y clasificación por edades</h1>
+    </div>
+
+    <section class="parental-grid">
+        <div class="left-column">
+            <div class="card">
+                <div class="card-row-between">
+                    <div>
+                        <h2 style="font-size: 1.08rem;">Perfil activo</h2>
+                        <p class="subtitle">Clasificaciones permitidas en el perfil Kids (IMDb)</p>
+                    </div>
+                    <div class="segmented-control">
+                        <button type="button" class="seg-btn" id="btnSetAdulto">Adulto</button>
+                        <button type="button" class="seg-btn active" id="btnSetKids">Kids</button>
+                    </div>
+                </div>
+
+                <div class="rating-list">
+                    <div class="rating-item">
+                        <div><strong>G · PG</strong><p class="subtitle">Apto para todo público</p></div>
+                        <label class="switch"><input type="checkbox" id="chkGPG" checked /><span class="slider"></span></label>
+                    </div>
+                    <div class="rating-item">
+                        <div><strong>PG-13</strong><p class="subtitle">Mayores de 13 con acompañamiento</p></div>
+                        <label class="switch"><input type="checkbox" id="chkPG13" /><span class="slider"></span></label>
+                    </div>
+                    <div class="rating-item">
+                        <div><strong>R · NC-17 · TV-MA</strong><p class="subtitle">Solo adultos (+18)</p></div>
+                        <label class="switch"><input type="checkbox" id="chkAdult" /><span class="slider"></span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="font-size: 1.08rem;">PIN para volver al perfil adulto</h2>
+                <p class="subtitle">Numérico de 4 dígitos</p>
+
+                <div class="pin-boxes" id="pinBoxes">
+                    <div class="pin-box">•</div>
+                    <div class="pin-box">•</div>
+                    <div class="pin-box">•</div>
+                    <div class="pin-box current">_</div>
+                </div>
+
+                <div class="keypad" id="keypad">
+                    <button type="button" class="key" data-num="1">1</button>
+                    <button type="button" class="key" data-num="2">2</button>
+                    <button type="button" class="key" data-num="3">3</button>
+                    <button type="button" class="key" data-num="4">4</button>
+                    <button type="button" class="key" data-num="5">5</button>
+                    <button type="button" class="key" data-num="6">6</button>
+                    <button type="button" class="key" data-num="7">7</button>
+                    <button type="button" class="key" data-num="8">8</button>
+                    <button type="button" class="key" data-num="9">9</button>
+                    <button type="button" class="key" id="keyBack">⌫</button>
+                    <button type="button" class="key" data-num="0">0</button>
+                    <button type="button" class="key" id="keyOk">✓</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card preview-card">
+            <div>
+                <div class="card-row-between">
+                    <h2 style="font-size: 1.08rem;">Vista previa · Modo Kids</h2>
+                    <span class="lock-badge">🔒 Perfil adulto bloqueado</span>
+                </div>
+
+                <div class="movies-grid">
+                    <article class="movie-card card-aqua">
+                        <div class="movie-top"><span class="age-pill">G</span><span class="rating-pill">★ 8.5</span></div>
+                        <div><h3>Luna Bit</h3><p class="subtitle" style="color:#EDE7FF;">Animación · 2024</p></div>
+                    </article>
+                    <article class="movie-card card-cobalt">
+                        <div class="movie-top"><span class="age-pill">PG</span><span class="rating-pill">★ 8.0</span></div>
+                        <div><h3>Mar de Cobalto</h3><p class="subtitle" style="color:#EDE7FF;">Aventura · 2023</p></div>
+                    </article>
+                    <article class="movie-card card-amber">
+                        <div class="movie-top"><span class="age-pill">PG</span><span class="rating-pill">★ 7.8</span></div>
+                        <div><h3>Casa de Papel Sol</h3><p class="subtitle" style="color:#EDE7FF;">Comedia · 2024</p></div>
+                    </article>
+                </div>
+
+                <p class="subtitle" style="line-height: 1.55; margin-bottom: 18px;">
+                    En modo Kids solo se muestran títulos con clasificación G o PG. Los títulos R, NC-17 y TV-MA
+                    no aparecen en el catálogo ni en las recomendaciones de MoodMatch. Para salir de este modo se solicita el PIN.
+                </p>
+            </div>
+
+            <div>
+                <button type="button" class="btn-aqua" id="btnSaveParental">Guardar configuración</button>
+                <div id="parentalAlert" class="alert-msg"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="status-group">
+        <span class="status-item"><i class="dot"></i> API IMDb operativa</span>
+        <span class="status-item"><i class="dot"></i> Base de datos SQL operativa</span>
+    </div>
+    <div class="footer-links">
+        <span>Datos de películas por IMDb · vía RapidAPI</span><span>·</span>
+        <a href="#">Privacidad</a><span>·</span><a href="#">Cookies</a><span>·</span><a href="#">Términos</a>
+        <span>·</span><span>© 2026 FlickMind</span>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+    let pin = ['1', '2', '3'];
+    const boxes = Array.from(document.querySelectorAll('#pinBoxes .pin-box'));
+    const alertBox = document.getElementById('parentalAlert');
+
+    function renderPin() {
+        boxes.forEach((box, idx) => {
+            box.classList.remove('current');
+            if (idx < pin.length) {
+                box.textContent = '•';
+            } else if (idx === pin.length) {
+                box.textContent = '_';
+                box.classList.add('current');
+            } else {
+                box.textContent = '';
+            }
+        });
+    }
+
+    document.querySelectorAll('.key[data-num]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (pin.length < 4) {
+                pin.push(btn.dataset.num);
+                renderPin();
+            }
+        });
+    });
+
+    document.getElementById('keyBack').addEventListener('click', () => {
+        pin.pop();
+        renderPin();
+    });
+
+    async function guardarParental() {
+        if (pin.length < 4) {
+            alertBox.textContent = 'Completa los 4 dígitos del PIN antes de guardar.';
+            alertBox.className = 'alert-msg error';
+            return false;
+        }
+
+        const clasificacionMaxima = document.getElementById('chkAdult').checked
+            ? 'R'
+            : document.getElementById('chkPG13').checked
+                ? 'PG-13'
+                : 'PG';
+
+        try {
+            await api('/api/perfil/control-parental', {
+                metodo: 'PUT',
+                cuerpo: {
+                    pin: pin.join(''),
+                    clasificacionMaxima,
+                    activo: true
+                }
+            });
+            alertBox.textContent = 'Configuración de Control Parental guardada correctamente.';
+            alertBox.className = 'alert-msg success';
+            return true;
+        } catch (err) {
+            alertBox.textContent = err.message || 'No se pudo sincronizar con el servidor.';
+            alertBox.className = 'alert-msg error';
+            return false;
+        }
+    }
+
+    document.getElementById('btnSaveParental').addEventListener('click', guardarParental);
+    document.getElementById('keyOk').addEventListener('click', guardarParental);
+
+    document.getElementById('btnSetAdulto').addEventListener('click', () => {
+        if (pin.length < 4) {
+            alertBox.textContent = 'Ingresa el PIN de 4 dígitos para volver al perfil Adulto.';
+            alertBox.className = 'alert-msg error';
+            return;
+        }
+        window.location.href = 'perfil.html';
+    });
+
+    renderPin();
+</script>
+</body>
+</html>

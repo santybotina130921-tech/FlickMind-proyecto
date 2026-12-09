@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlickMind · Ficha Técnica</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/Styles.css" />
+</head>
+<body>
+<header class="navbar">
+    <div class="navbar-left">
+        <a href="dasboard.html" class="brand">
+            <span class="brand-icon">▶</span>
+            <span class="brand-name">Flick<span>Mind</span></span>
+        </a>
+        <nav class="nav-links">
+            <a href="dasboard.html">Inicio</a>
+            <a href="catalogo.html" class="active">Catálogo</a>
+            <a href="moodmatch.html">MoodMatch IA</a>
+            <a href="watchparty.html">Watch Party</a>
+            <a href="cinemap.html">CineMap</a>
+            <a href="perfil.html">Perfil</a>
+        </nav>
+    </div>
+    <div class="navbar-right">
+        <div class="mode-switch">
+            <button type="button" class="mode-btn active">Adulto</button>
+            <button type="button" class="mode-btn" onclick="window.location.href='control-parental.html'">Kids</button>
+        </div>
+        <a href="perfil.html" class="avatar">FM</a>
+    </div>
+</header>
+
+<main class="container">
+    <section class="charts-grid" style="grid-template-columns: 0.85fr 1.25fr 1fr; align-items:start;">
+        <div>
+            <article class="movie-card" style="height:370px; background:linear-gradient(160deg,#8B3DFF,#241052); margin-bottom:14px;">
+                <div class="movie-top"><span class="age-pill">PG-13</span><span class="rating-pill">★ 8.4</span></div>
+                <div><h3>Neon Horizon</h3><p class="subtitle" style="color:#EDE7FF;">Sci-Fi · 2025 · 2h 14m</p></div>
+            </article>
+            <a href="watchparty.html" class="btn-primary" style="display:block; text-align:center; text-decoration:none; margin-bottom:10px;">▶ Ver ahora en Watch Party</a>
+            <a href="cinemap.html" class="period-btn" style="display:block; text-align:center; text-decoration:none; padding:11px;">📍 Ver en CineMap</a>
+        </div>
+
+        <div class="card">
+            <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+                <span class="badge-tag" style="margin:0;">Ciencia ficción</span>
+                <span class="badge-tag" style="margin:0;">Aventura</span>
+                <span class="age-pill">PG-13</span>
+            </div>
+            <h1 style="font-size:1.8rem; font-weight:800; margin-bottom:10px;">Neon Horizon</h1>
+            <p class="subtitle" style="line-height:1.6; margin-bottom:18px;">
+                En una ciudad que nunca apaga sus luces, una cartógrafa descubre que el horizonte guarda un mensaje del futuro. Una odisea visual sobre memoria, identidad y el costo de mirar demasiado lejos.
+            </p>
+
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:20px; font-size:0.82rem;">
+                <div><span class="subtitle">Director</span><p><strong>Elena Varga</strong></p></div>
+                <div><span class="subtitle">Reparto</span><p><strong>M. Ríos · T. Okafor · J. Lin</strong></p></div>
+                <div><span class="subtitle">Dónde verla</span><p><strong style="color:var(--aqua-spark);">FlickMind</strong></p></div>
+            </div>
+
+            <h2 style="font-size:1rem; margin-bottom:12px;">Reseñas de la comunidad</h2>
+            <div id="reviewsContainer" style="display:flex; flex-direction:column; gap:12px;">
+                <div class="card" style="padding:14px;">
+                    <div class="card-row-between"><strong style="font-size:0.84rem;">@cinefilo_ana</strong><span style="color:var(--amber-reel);">★★★★★</span></div>
+                    <p class="subtitle">Fotografía impecable, la banda sonora sostiene todo el tercer acto.</p>
+                </div>
+                <div class="card" style="padding:14px;">
+                    <div class="card-row-between"><strong style="font-size:0.84rem;">@marcos.rec</strong><span style="color:var(--amber-reel);">★★★★☆</span></div>
+                    <p class="subtitle">Guion ambicioso aunque se alarga a mitad de película.</p>
+                </div>
+            </div>
+        </div>
+
+        <aside class="card">
+            <h2 style="font-size:1.1rem; margin-bottom:4px;">Crear reseña técnica</h2>
+            <p class="subtitle" style="margin-bottom:16px;">POST /api/resenas</p>
+
+            <div class="bar-list" style="margin-bottom:18px;">
+                <div>
+                    <div class="bar-header"><span>Guion</span><span>8/10</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:80%; background:var(--ultraviolet-pulse);"></div></div>
+                </div>
+                <div>
+                    <div class="bar-header"><span>Fotografía</span><span>10/10</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--electric-cobalt);"></div></div>
+                </div>
+                <div>
+                    <div class="bar-header"><span>Banda sonora</span><span>9/10</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:90%; background:var(--plasma-magenta);"></div></div>
+                </div>
+                <div>
+                    <div class="bar-header"><span>Actuación</span><span>7/10</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:70%; background:var(--aqua-spark);"></div></div>
+                </div>
+            </div>
+
+            <form id="reviewForm">
+          <textarea id="reviewComment" class="chat-input" style="width:100%; min-height:95px; margin-bottom:12px;"
+                    placeholder="Cuéntanos qué te pareció..."></textarea>
+                <div style="display:flex; gap:10px;">
+                    <button type="submit" class="btn-primary" style="flex:1;">Publicar</button>
+                    <button type="button" class="btn-magenta" onclick="window.location.href='cinemap.html'">🎙</button>
+                </div>
+            </form>
+        </aside>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="status-group">
+        <span class="status-item"><i class="dot"></i> API IMDb operativa</span>
+        <span class="status-item"><i class="dot"></i> Base de datos SQL operativa</span>
+    </div>
+    <div class="footer-links">
+        <span>Datos de películas por IMDb · vía RapidAPI</span><span>·</span>
+        <a href="#">Privacidad</a><span>·</span><a href="#">Cookies</a><span>·</span><a href="#">Términos</a>
+        <span>·</span><span>© 2026 FlickMind</span>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const peliculaId = Number(params.get('id') || 1);
+
+    document.getElementById('reviewForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('reviewComment');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const box = document.getElementById('reviewsContainer');
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.padding = '14px';
+        card.innerHTML = `<div class="card-row-between"><strong style="font-size:0.84rem;">@laura_m</strong><span style="color:var(--amber-reel);">★★★★★</span></div><p class="subtitle">${esc(text)}</p>`;
+        box.prepend(card);
+        input.value = '';
+
+        try {
+            await api('/api/resenas', {
+                metodo: 'POST',
+                cuerpo: { peliculaId, comentario: text, puntuacion: 5 }
+            });
+        } catch (_) {}
+    });
+</script>
+</body>
+</html>

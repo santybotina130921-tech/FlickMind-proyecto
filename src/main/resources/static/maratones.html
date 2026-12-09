@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlickMind · Maratones</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/Styles.css" />
+</head>
+<body>
+<header class="navbar">
+    <div class="navbar-left">
+        <a href="dasboard.html" class="brand">
+            <span class="brand-icon">▶</span>
+            <span class="brand-name">Flick<span>Mind</span></span>
+        </a>
+        <nav class="nav-links">
+            <a href="dasboard.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="moodmatch.html">MoodMatch IA</a>
+            <a href="watchparty.html">Watch Party</a>
+            <a href="cinemap.html">CineMap</a>
+            <a href="perfil.html">Perfil</a>
+        </nav>
+    </div>
+    <div class="navbar-right">
+        <div class="mode-switch">
+            <button type="button" class="mode-btn active">Adulto</button>
+            <button type="button" class="mode-btn" onclick="window.location.href='control-parental.html'">Kids</button>
+        </div>
+        <a href="perfil.html" class="avatar">FM</a>
+    </div>
+</header>
+
+<main class="container">
+    <div class="top-header">
+        <div>
+            <span class="badge-tag">🎬 Maratones cinéfilos</span>
+            <h1>Mis listas y maratones</h1>
+        </div>
+        <button type="button" class="btn-primary" id="btnNewMarathon">+ Crear maratón</button>
+    </div>
+
+    <section class="charts-grid" style="grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));" id="marathonsGrid">
+        <article class="card">
+            <div class="card-row-between" style="margin-bottom:10px;">
+                <h2 style="font-size:1.1rem;">Noche de Sci-Fi</h2>
+                <span class="badge-tag" style="margin:0;">3 títulos</span>
+            </div>
+            <p class="subtitle" style="margin-bottom:16px;">1. Neon Horizon ✓ · 2. Código Aurora · 3. Luna Bit</p>
+            <div style="display:flex; gap:10px;">
+                <a href="watchparty.html" class="btn-primary" style="text-decoration:none; padding:10px 14px; font-size:0.82rem;">▶ Iniciar Watch Party</a>
+                <button type="button" class="period-btn" onclick="alert('Maratón listo para editar con PATCH /api/maratones/{id}')">Editar</button>
+            </div>
+        </article>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="status-group">
+        <span class="status-item"><i class="dot"></i> API IMDb operativa</span>
+        <span class="status-item"><i class="dot"></i> Base de datos SQL operativa</span>
+    </div>
+    <div class="footer-links">
+        <span>Datos de películas por IMDb · vía RapidAPI</span><span>·</span>
+        <a href="#">Privacidad</a><span>·</span><a href="#">Cookies</a><span>·</span><a href="#">Términos</a>
+        <span>·</span><span>© 2026 FlickMind</span>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+    document.getElementById('btnNewMarathon').addEventListener('click', async () => {
+        const nombre = prompt('Nombre del nuevo maratón:');
+        if (!nombre) return;
+        const titulos = prompt('Películas separadas por coma:', 'Neon Horizon, Mar de Cobalto');
+        const grid = document.getElementById('marathonsGrid');
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+        <div class="card-row-between" style="margin-bottom:10px;">
+          <h2 style="font-size:1.1rem;">${esc(nombre)}</h2>
+          <span class="badge-tag" style="margin:0;">Nuevo</span>
+        </div>
+        <p class="subtitle" style="margin-bottom:16px;">${esc(titulos || 'Lista personalizada')}</p>
+        <a href="watchparty.html" class="btn-primary" style="text-decoration:none; padding:10px 14px; font-size:0.82rem;">▶ Iniciar Watch Party</a>
+      `;
+        grid.appendChild(card);
+
+        try {
+            await api('/api/maratones', {
+                metodo: 'POST',
+                cuerpo: { nombre, descripcion: titulos }
+            });
+        } catch (_) {}
+    });
+</script>
+</body>
+</html>

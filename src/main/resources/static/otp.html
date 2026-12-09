@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlickMind · Verificación OTP</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/Styles.css" />
+</head>
+<body>
+<main class="otp-wrapper">
+    <section class="card otp-card">
+        <div class="lock-icon-box">🔐</div>
+
+        <div class="steps-row">
+            <span class="step-pill">Paso 1 ✓</span>
+            <span class="step-pill active">Paso 2 de 2</span>
+        </div>
+
+        <h1 style="font-size: 1.7rem; font-weight: 800; margin-bottom: 8px;">Verifica que eres tú</h1>
+        <p class="subtitle">
+            Enviamos un código de 6 dígitos a <strong id="maskedEmail" style="color: var(--ghost-lilac);">usuario@correo.com</strong>
+        </p>
+
+        <form id="otpForm">
+            <div class="otp-inputs">
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" required />
+            </div>
+
+            <div class="meta-row">
+                <span id="challengePreview">challenge_token: ******** (oculto)</span>
+                <span class="timer" id="timerDisplay">Expira en 05:00</span>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btnValidate" style="width: 100%;">Validar código</button>
+        </form>
+
+        <div id="alertBox" class="alert-msg"></div>
+
+        <p class="subtitle" style="margin-top: 16px;">
+            POST /api/auth/verify-otp → JWT (HS256 · 2 h) ·
+            <button type="button" class="resend-btn" id="btnResend">Reenviar código</button>
+        </p>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="status-group">
+        <span class="status-item"><i class="dot"></i> API IMDb operativa</span>
+        <span class="status-item"><i class="dot"></i> Base de datos SQL operativa</span>
+    </div>
+    <div class="footer-links">
+        <span>Datos de películas por IMDb · vía RapidAPI</span>
+        <span>·</span>
+        <a href="#">Privacidad</a><span>·</span><a href="#">Cookies</a><span>·</span><a href="#">Términos</a>
+        <span>·</span><span>© 2026 FlickMind</span>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+    const digits = Array.from(document.querySelectorAll('.otp-digit'));
+    const alertBox = document.getElementById('alertBox');
+    const email = localStorage.getItem('flickmind_pending_email') || 'usuario@correo.com';
+    const challengeToken =
+        sessionStorage.getItem('fm_challenge') ||
+        localStorage.getItem('flickmind_challenge_token') ||
+        localStorage.getItem('challengeToken') ||
+        '';
+
+    const [u, d] = email.split('@');
+    document.getElementById('maskedEmail').textContent = d ? `${u.slice(0, 2)}***@${d}` : email;
+    if (challengeToken) {
+        document.getElementById('challengePreview').textContent = `challenge_token: ${challengeToken.slice(0, 6)}... (oculto)`;
+    }
+
+    const msgServidor = sessionStorage.getItem('fm_msg');
+    if (msgServidor) {
+        alertBox.textContent = msgServidor;
+        alertBox.className = 'alert-msg success';
+        sessionStorage.removeItem('fm_msg');
+    }
+
+    digits.forEach((input, idx) => {
+        input.addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '');
+            if (e.target.value && idx < digits.length - 1) digits[idx + 1].focus();
+        });
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && !input.value && idx > 0) digits[idx - 1].focus();
+        });
+        input.addEventListener('paste', (e) => {
+            const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+            if (!pasted) return;
+            e.preventDefault();
+            pasted.split('').forEach((ch, i) => {
+                if (digits[i]) digits[i].value = ch;
+            });
+            const nextIdx = Math.min(pasted.length, digits.length - 1);
+            digits[nextIdx].focus();
+        });
+    });
+
+    let seconds = 300;
+    setInterval(() => {
+        if (seconds <= 0) return;
+        seconds--;
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = `Expira en ${m}:${s}`;
+    }, 1000);
+
+    document.getElementById('otpForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const codigo = digits.map((d) => d.value).join('');
+        if (codigo.length < 6) {
+            alertBox.textContent = 'Ingresa los 6 dígitos del código.';
+            alertBox.className = 'alert-msg error';
+            return;
+        }
+        if (!challengeToken) {
+            alertBox.textContent = 'No se encontró el reto OTP. Vuelve a iniciar sesión.';
+            alertBox.className = 'alert-msg error';
+            return;
+        }
+
+        try {
+            const data = await api('/api/auth/verify-otp', {
+                metodo: 'POST',
+                cuerpo: { challengeToken, codigo }
+            });
+
+            const jwt = data && (data.token || data.accessToken);
+            if (jwt) {
+                localStorage.setItem('fm_token', jwt);
+                localStorage.setItem('token', jwt);
+                localStorage.setItem('flickmind_token', jwt);
+                if (data.usuario) localStorage.setItem('fm_usuario', JSON.stringify(data.usuario));
+                if (data.perfil) localStorage.setItem('fm_perfil', data.perfil);
+            }
+            sessionStorage.removeItem('fm_challenge');
+            localStorage.removeItem('flickmind_challenge_token');
+
+            alertBox.textContent = 'Código validado. Entrando a FlickMind...';
+            alertBox.className = 'alert-msg success';
+            setTimeout(() => (window.location.href = 'dasboard.html'), 700);
+        } catch (err) {
+            alertBox.textContent = err.message || 'Código OTP inválido.';
+            alertBox.className = 'alert-msg error';
+        }
+    });
+
+    document.getElementById('btnResend').addEventListener('click', () => {
+        window.location.href = 'login.html';
+    });
+</script>
+</body>
+</html>
